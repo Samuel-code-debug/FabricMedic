@@ -129,7 +129,7 @@ python main.py
 ## 从源码构建
 
 ```
-python -m PyInstaller --onefile --windowed --name FabricMedic-v2.2 main.py --noconfirm --distpath dist --workpath build
+python -m PyInstaller --onefile --windowed --name FabricMedic-v2.3 main.py --noconfirm --distpath dist --workpath build
 ```
 
 需要先 `pip install pyinstaller`。产物在 `dist\`。
@@ -139,12 +139,32 @@ python -m PyInstaller --onefile --windowed --name FabricMedic-v2.2 main.py --noc
 ## 目录结构
 
 ```
-main.py        主界面与流程
-core.py        元数据解析、版本区间判定、Modrinth 查询、落盘与备份
-forge.py       mods.toml 的版本区间解析
-workbench.py   界面框架（主题、动效、实例列表）
-chrome.py      自绘标题栏与圆角控件
-motion.py      页面与内容切换动效
+main.py                 主界面与流程
+core.py                 元数据解析、版本区间判定、Modrinth 查询、落盘与备份
+forge.py                mods.toml 的版本区间解析
+discovery.py            本地实例发现与加载器识别
+repair.py               修复方案生成
+runtime_diagnostics.py  启动日志诊断
+changelog.py            更新日志数据
+workbench.py            界面框架（主题、动效、实例列表）
+chrome.py               自绘标题栏与圆角控件
+motion.py               页面与内容切换动效
+```
+
+---
+
+## 开发与测试
+
+核心逻辑的单元测试不需要额外依赖，在仓库根目录运行：
+
+```
+python -m unittest test_diagnostics test_mix_repair test_runtime_diagnostics -v
+```
+
+`test_onboarding.py` 是带 Tk 界面的集成脚本，需要在 Windows 上单独运行：
+
+```
+python test_onboarding.py
 ```
 
 ---
